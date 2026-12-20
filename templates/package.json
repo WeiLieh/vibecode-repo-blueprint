@@ -1,0 +1,14 @@
+{
+  "name": "{{APP_SLUG}}",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "{{BUILD_COMMAND}}",
+    "secrets": "secretlint \"**/*\"",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run secrets"
+  }
+}

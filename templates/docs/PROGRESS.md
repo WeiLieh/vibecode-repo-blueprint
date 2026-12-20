@@ -1,0 +1,9 @@
+# PROGRESS: {{APP_NAME}}
+
+**0.1** Version 0.1, {{DATE}}.
+
+**0.2** The handoff note: where the last session left off and what comes next. Rewritten at the end of every session, keeping the last few sessions; older ones move to docs/archive/.
+
+## 1. Latest handoff
+
+**1.1** {{DATE}}: project set up with `/setup-project`. Next: describe the app in APP-SPEC.md with Claude: the goal and users, then the screen flow, then every screen through the screen questions. Then agree the first tests.

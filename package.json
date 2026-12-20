@@ -1,0 +1,12 @@
+{
+  "name": "project-blueprint",
+  "private": true,
+  "type": "module",
+  "description": "Blueprint's own test setup: runs the docs health check on the templates. Removed by /setup-project.",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
