@@ -1,4 +1,4 @@
-# Project Blueprint
+# A starter kit for non-technical folks to vibe code with good software development practices
 
 **0.1** Version 0.3, 14 December 2026.
 
