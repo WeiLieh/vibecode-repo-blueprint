@@ -1,6 +1,6 @@
 # Project Blueprint: one-command setup plan
 
-**0.1** Version 0.19, 20 December 2026. The change log is in section 7. This file in the blueprint repository on GitHub is the master copy (see 5.1).
+**0.1** Version 0.20, 20 December 2026. The change log is in section 7. This file in the blueprint repository on GitHub is the master copy (see 5.1).
 
 **0.2** This file says what we build, the rules it follows and the fixed steps to build it (section 6). Where we left off is in [PROGRESS.md](PROGRESS.md). Open questions and past decisions are in [DECISIONS.md](DECISIONS.md).
 
@@ -168,6 +168,8 @@ plus the starter files for a web app (React with Vite) or a server (Node.js), fr
 **6.9** Mark the repository as a template on GitHub (Settings, then tick "Template repository").
 
 ## 7. Change log
+
+**7.20** Version 0.20, 20 December 2026: the repository is now WeiLieh/vibecode-repo-template and public (DECISIONS 2.22). The setup's refusal check (1.10) and the update command (2.2) use the new name.
 
 **7.19** Version 0.19, 20 December 2026: made ready to share publicly. Personal details removed from the blueprint's working notes (4.4.6, 7.1, DECISIONS 2.8, 2.13, 2.20, 2.21); no rule changed.
 

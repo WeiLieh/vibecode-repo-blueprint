@@ -6,13 +6,13 @@ disable-model-invocation: true
 
 # Setup project
 
-**0.1** Version 1.3, 20 December 2026. Follows blueprint/PLAN.md sections 1 and 5.
+**0.1** Version 1.4, 20 December 2026. Follows blueprint/PLAN.md sections 1 and 5.
 
 **0.2** The person running this is a non-technical product manager. Explain every step in plain English with an everyday analogy, spell out every acronym the first time, and give one small action at a time. Never say something works unless you ran it.
 
 ## 1. Safety first
 
-**1.1** Refuse to run inside the blueprint itself. Run `git remote get-url origin`. If the address ends in `/project-blueprint` or `/project-blueprint.git`, stop and say: "This is the blueprint itself. Make a new repository with GitHub's 'Use this template' button, open that one, and run /setup-project there." If there is no remote at all, carry on.
+**1.1** Refuse to run inside the blueprint itself. Run `git remote get-url origin`. If the address ends in `/vibecode-repo-template` or `/vibecode-repo-template.git`, stop and say: "This is the blueprint itself. Make a new repository with GitHub's 'Use this template' button, open that one, and run /setup-project there." If there is no remote at all, carry on.
 
 **1.2** Check that the folder still holds the blueprint's files: `templates/` and `blueprint/PLAN.md`. If `templates/` is missing, stop: the setup has already run here.
 

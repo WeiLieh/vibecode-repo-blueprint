@@ -1,6 +1,6 @@
 # Blueprint working rules: building the project blueprint
 
-**0.1** Version 2.2, 20 December 2026. The top-level CLAUDE.md sends Claude here when working in the blueprint repository itself. Every file in this `blueprint/` folder is blueprint-only, and /setup-project removes the folder from new projects.
+**0.1** Version 2.3, 20 December 2026. The top-level CLAUDE.md sends Claude here when working in the blueprint repository itself. Every file in this `blueprint/` folder is blueprint-only, and /setup-project removes the folder from new projects.
 
 ## 1. Role
 
@@ -10,7 +10,7 @@
 
 ## 2. Goal
 
-**2.1** This folder is the blueprint repository (GitHub: WeiLieh/project-blueprint), the master copy. Build the templates and the setup command described in [PLAN.md](PLAN.md), and prove the setup can be repeated.
+**2.1** This folder is the blueprint repository (GitHub: WeiLieh/vibecode-repo-template), the master copy. Build the templates and the setup command described in [PLAN.md](PLAN.md), and prove the setup can be repeated.
 
 **2.2** Start each session from [PROGRESS.md](PROGRESS.md), then work through the build steps in blueprint/PLAN.md section 6, one at a time.
 
