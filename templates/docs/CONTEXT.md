@@ -18,4 +18,4 @@
 
 ## 3. Choices and reasons
 
-**3.1** {{DATE}}: project set up from the project blueprint v{{BLUEPRINT_VERSION}}.
+**3.1** {{DATE}}: project set up from project blueprint v{{BLUEPRINT_VERSION}}.

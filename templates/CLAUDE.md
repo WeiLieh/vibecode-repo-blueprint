@@ -12,7 +12,7 @@
 
 **2.1** Build the app described in [docs/APP-SPEC.md](docs/APP-SPEC.md), one small, tested piece at a time.
 
-**2.2** Each docs file has one job. APP-SPEC.md says what the app does. CONTEXT.md says how it is built and why. PROGRESS.md is the handoff: where we left off. KNOWN-ISSUES.md lists open problems and anything untested. ERROR-LOG.md records each fixed bug, its cause and the test that guards it.
+**2.2** Each docs file has one job. APP-SPEC.md: what the app does. CONTEXT.md: how it is built, and why. PROGRESS.md: the handoff, saying where we left off. KNOWN-ISSUES.md: open problems and anything untested. ERROR-LOG.md: each fixed bug, its cause and the test that guards it.
 
 **2.3** At the start of every session, read only PROGRESS.md and KNOWN-ISSUES.md, then tell me where we are.
 
@@ -30,17 +30,17 @@
 
 **4.1.1** Show your plan and get my approval before changing files. Use plan mode for larger changes.
 
-**4.1.2** Ask before pushing, merging, installing packages or deleting a file. Warn me clearly before anything hard to undo. Never force-push, delete whole folders, run `git clean` or run `git reset --hard`: they cannot be undone, so the settings block them.
+**4.1.2** Ask before pushing, merging, installing packages or deleting a file. Warn me clearly before anything hard to undo. Never force-push, delete whole folders, or run `git clean` or `git reset --hard`. They cannot be undone, so the settings block them.
 
-**4.1.3** Never put passwords, keys or other secrets in files or chat, and never read `.env` files or the `owner-only/` folder, by any route, including terminal commands. They hold real secrets, so the settings block them. Use made-up data only.
+**4.1.3** Never put passwords, keys or other secrets in files or chat. Never read `.env` files or the `owner-only/` folder by any route, including terminal commands. They hold real secrets, so the settings block them. Use made-up data only.
 
 **4.1.4** Never claim something works unless it was run. Run `npm run check` before calling anything done.
 
 **4.1.5** Tell me honestly when my idea has a problem. When there is an error, help me understand the cause before fixing it.
 
-**4.1.6** Working straight on the main branch is fine, but `npm run check` must pass before every push. A pull request is optional: use one when you want a review and the tick-boxes in the pull request template.
+**4.1.6** Working straight on the main branch is fine, but `npm run check` must pass before every push. Pull requests are optional: use one when you want a review and the pull request template's tick-boxes.
 
-**4.1.7** If the settings block or ask about an action, that is on purpose. Stop and ask me; never look for a workaround. A deploy command gets the same treatment when one is added: a lock in the settings and a line here.
+**4.1.7** If the settings block an action or ask about it, that is on purpose. Stop and ask me; never look for a workaround. When a deploy command is added, it gets the same treatment: a lock in the settings and a line here.
 
 ### 4.2 Test-Driven Development (TDD)
 
@@ -68,12 +68,12 @@
 
 **4.3.4** Keep documents small: update in place and date each entry once. Git keeps the history.
 
-**4.3.5** For every screen in the APP-SPEC.md screen flow, list and ask all the requirement questions in [the screen-questions skill](.claude/skills/screen-questions/SKILL.md): states, inputs, actions, data rules, errors, navigation, privacy and more. Do this before APP-SPEC.md is agreed and again whenever a screen is added or changed. Each answer becomes a numbered requirement under its screen; each unanswered question becomes an open question. A short feature list is not a spec: it hides the gaps.
+**4.3.5** For every screen in the APP-SPEC.md screen flow, ask all the requirement questions in [the screen-questions skill](.claude/skills/screen-questions/SKILL.md): states, inputs, actions, data rules, errors, navigation, privacy and more. Do this before APP-SPEC.md is agreed, and again whenever a screen is added or changed. Each answer becomes a numbered requirement under its screen; each unanswered question becomes an open question. A short feature list is not a spec, because it hides the gaps.
 
 ## 5. Extra Context
 
 **5.1** Stack: {{STACK}}. Details and reasons are in docs/CONTEXT.md.
 
-**5.2** `npm run check` runs lint, type check, tests, build and the secret scan. The same check runs on GitHub after every push and on every pull request.
+**5.2** `npm run check` runs the style check (lint), the type check, the tests, the build and the secret scan. The same check runs on GitHub after every push and on every pull request.
 
 **5.3** Two read-only reviewer helpers live in `.claude/agents/`: privacy-security-reviewer and spec-compliance-checker. Run both before pushing a larger change.

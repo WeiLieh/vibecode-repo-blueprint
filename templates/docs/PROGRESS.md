@@ -6,4 +6,4 @@
 
 ## 1. Latest handoff
 
-**1.1** {{DATE}}: project set up with `/setup-project`. Next: describe the app in APP-SPEC.md with Claude: the goal and users, then the screen flow, then every screen through the screen questions. Then agree the first tests.
+**1.1** {{DATE}}: project set up with `/setup-project`. Next: describe the app in APP-SPEC.md with Claude. Start with the goal and users, then the screen flow, then take every screen through the screen questions. Then agree the first tests.

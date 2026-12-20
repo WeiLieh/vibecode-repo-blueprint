@@ -1,8 +1,8 @@
-# Project Blueprint: decisions
+# Blueprint: decisions
 
-**0.1** Version 0.15, 20 December 2026. First moved out of PLAN.md version 0.3 (old sections 5.6 and 5.7).
+**0.1** Version 0.16, 20 December 2026. First moved out of PLAN.md version 0.3 (old sections 5.6 and 5.7).
 
-**0.2** This file records the questions still open about the blueprint and the decisions already made, with their date. What we build is in [PLAN.md](PLAN.md). A decision that changes the plan also needs a new PLAN.md version.
+**0.2** This file records open questions about the blueprint and the decisions already made, each with its date. What we build is in [PLAN.md](PLAN.md). A decision that changes the plan also needs a new PLAN.md version. Older entries keep the words used at the time, such as "blueprint repository" or "update command"; PLAN 0.3 gives today's terms.
 
 ## 1. Open
 
@@ -32,7 +32,7 @@
 
 **2.6** 14 December 2026. Each file has one job: CLAUDE.md is how we work, PLAN.md is what we build, DECISIONS.md is what is open and what was decided. PLAN.md's "Role" section became "How the setup command behaves".
 
-**2.7** 14 December 2026. The blueprint repository on GitHub (now WeiLieh/vibecode-repo-template, see 2.22) is the master copy of the plan and every template. Each new project gets its own copy at setup. (Closed open item 1.4.)
+**2.7** 14 December 2026. The blueprint repository on GitHub (now WeiLieh/vibecode-repo-blueprint, see 2.22 and 2.24) is the master copy of the plan and every template. Each new project gets its own copy at setup. (Closed open item 1.4.)
 
 **2.8** 14 December 2026. The setup command lives inside the blueprint repository as a Claude Code skill (`.claude/skills/setup-project/SKILL.md`), not on anyone's computer, so a new project has it the moment it is created. Skills are the format the Claude Code documentation recommends for new commands.
 
@@ -63,3 +63,7 @@
 **2.21** 20 December 2026. Every app's spec is built screen by screen: building a real app showed that the first requirements were too thin, and that asking Claude to list every requirement question for every screen made them robust and caught logic gaps. The questions live in a template skill (`screen-questions`) rather than a sixth docs file, so the five docs files keep one job each, and Claude can use the skill on its own when writing the spec (PLAN 4.4.6).
 
 **2.22** 20 December 2026. The blueprint is shared publicly with colleagues as WeiLieh/vibecode-repo-template, a fresh copy made with "Use this template" so its history starts clean. The setup's safety check, the top-level CLAUDE.md and the update command use the new name. (Supersedes 2.12.)
+
+**2.23** 20 December 2026. One set of terms across every file (PLAN 0.3). "Blueprint" stays the name of the whole repository, rather than "template", because the `blueprint/` folder, `/update-from-blueprint`, `{{BLUEPRINT_VERSION}}` and the "Made from project blueprint vX.Y" line in existing projects all depend on it; renaming would break updates for projects already made. "Templates" means only the files in `templates/`, and "template" otherwise only GitHub's feature. The person is "the owner" in instructions, "you" in the README and "I" in a project's CLAUDE.md.
+
+**2.24** 20 December 2026. The repository is renamed WeiLieh/vibecode-repo-blueprint, so its name matches the word used in every file (2.23). The safety check in `/setup-project` and the top-level CLAUDE.md recognise both the new and the old name, so a copy cloned before the rename is still protected. `/update-from-blueprint` uses the new address; GitHub forwards the old one.
