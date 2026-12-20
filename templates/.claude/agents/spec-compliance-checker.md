@@ -14,7 +14,7 @@ tools: Read, Grep, Glob
 
 **0.3.2** Every test names a requirement that exists in APP-SPEC.md.
 
-**0.3.3** Tests check behaviour a person could observe, not internal wiring.
+**0.3.3** Tests check behaviour a user could observe, not internal wiring.
 
 **0.3.4** No test is skipped, emptied or weakened (for example `.skip`, `.only`, or an assertion that always passes).
 

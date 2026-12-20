@@ -22,13 +22,13 @@
 
 ## 5. Screen flow
 
-**5.1** (Every screen, in the order a person meets them, each with a short ID and what takes the person to the next one. For example: "S1 Sign in. On success, S2 Home. S2 Home: the Add button opens S3 Add drink.")
+**5.1** (Every screen, in the order a user meets them, each with a short ID and what takes the user to the next one. For example: "S1 Sign in. On success, S2 Home. S2 Home: the Add button opens S3 Add drink.")
 
 ## 6. Requirements
 
-**6.1** (Requirements are grouped by screen, in flow order, then a last group for rules that apply across all screens. Each requirement is one thing a person can observe, such as "S2: a user can save a city as a favourite". One idea each, with a permanent number. Each test names the requirement it checks.)
+**6.1** (Requirements are grouped by screen, in flow order, then a last group for rules that apply across all screens. Each requirement is one thing a user can observe, such as "S2: a user can save a city as a favourite". One idea each, with a permanent number. Each test names the requirement it checks.)
 
-**6.2** (Before this spec is agreed, every screen in section 5 is walked through the screen questions in [the screen-questions skill](../.claude/skills/screen-questions/SKILL.md): states, inputs, actions, data rules, errors, navigation and more. Each answer becomes a requirement here; each question not yet answered goes in section 8. If this file grows past its size limit, a screen's requirements move to their own file in docs/screens/.)
+**6.2** (Before this spec is agreed, every screen in section 5 goes through the screen questions in [the screen-questions skill](../.claude/skills/screen-questions/SKILL.md): states, inputs, actions, data rules, errors, navigation and more. Each answer becomes a requirement here; each unanswered question goes in section 8. If this file grows past its size limit, a screen's requirements move to their own file in docs/screens/.)
 
 ## 7. Definition of done
 
