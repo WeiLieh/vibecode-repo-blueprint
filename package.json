@@ -1,5 +1,5 @@
 {
-  "name": "project-blueprint",
+  "name": "vibecode-repo-template",
   "private": true,
   "type": "module",
   "description": "Blueprint's own test setup: runs the docs health check on the templates. Removed by /setup-project.",

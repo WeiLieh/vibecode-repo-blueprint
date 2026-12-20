@@ -12,7 +12,7 @@ disable-model-invocation: true
 
 **0.3** Find this project's blueprint version in the first lines of `CLAUDE.md` ("Made from project blueprint vX.Y").
 
-**0.4** Ask before downloading. Then get the latest blueprint into a temporary folder outside this project: `git clone --depth 1 https://github.com/WeiLieh/project-blueprint`. Read its version from `blueprint/PLAN.md`. If the versions match, say so and stop.
+**0.4** Ask before downloading. Then get the latest blueprint into a temporary folder outside this project: `git clone --depth 1 https://github.com/WeiLieh/vibecode-repo-template`. Read its version from `blueprint/PLAN.md`. If the versions match, say so and stop.
 
 **0.5** Compare each file in the blueprint's `templates/` with the same file here, section by section, and read the blueprint's change log (`blueprint/PLAN.md` section 7) for what changed and why.
 
