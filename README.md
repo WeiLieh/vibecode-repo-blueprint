@@ -1,6 +1,6 @@
 # A starter kit for non-technical folks to vibe code with good software development practices
 
-**0.1** Version 0.5, 28 December 2026.
+**0.1** Version 0.6, 28 December 2026.
 
 **0.2** Status: ready for first use. Tried once on Windows 11 with a web app. Not yet tried on a Mac or with a server app.
 
@@ -36,7 +36,7 @@
 
 **3.3** Optional: GitHub can block merging until the check passes ("branch protection"). This is free for a public repository, but may need a paid GitHub plan for a private one.
 
-**3.4** The settings lock (`.claude/settings.json`) only works when Claude Code starts inside your project's own folder. In a test on 28 December 2026, a Claude cloud session that started in the folder above the project did not apply it: Claude could read a `.env` file and delete a folder. Starting Claude Code inside the project folder has not been tested yet.
+**3.4** The settings lock (`.claude/settings.json`) only works when Claude Code starts inside your project's own folder. Tested on 28 December 2026 (Claude Code 2.1.114, Windows): started inside the project folder, it blocked reading `.env`, `cat .env` and `rm -rf` on a folder, each with a "denied by your permission settings" message. A Claude cloud session that started in the folder above the project did not apply it: Claude could read a `.env` file and delete a folder. The lock covers only the commands it lists, not every other way of doing the same thing.
 
 ## 4. Quick start
 
