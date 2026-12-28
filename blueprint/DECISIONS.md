@@ -1,6 +1,6 @@
 # Blueprint: decisions
 
-**0.1** Version 0.16, 20 December 2026. First moved out of PLAN.md version 0.3 (old sections 5.6 and 5.7).
+**0.1** Version 0.17, 28 December 2026. First moved out of PLAN.md version 0.3 (old sections 5.6 and 5.7).
 
 **0.2** This file records open questions about the blueprint and the decisions already made, each with its date. What we build is in [PLAN.md](PLAN.md). A decision that changes the plan also needs a new PLAN.md version. Older entries keep the words used at the time, such as "blueprint repository" or "update command"; PLAN 0.3 gives today's terms.
 
@@ -67,3 +67,5 @@
 **2.23** 20 December 2026. One set of terms across every file (PLAN 0.3). "Blueprint" stays the name of the whole repository, rather than "template", because the `blueprint/` folder, `/update-from-blueprint`, `{{BLUEPRINT_VERSION}}` and the "Made from project blueprint vX.Y" line in existing projects all depend on it; renaming would break updates for projects already made. "Templates" means only the files in `templates/`, and "template" otherwise only GitHub's feature. The person is "the owner" in instructions, "you" in the README and "I" in a project's CLAUDE.md.
 
 **2.24** 20 December 2026. The repository is renamed WeiLieh/vibecode-repo-blueprint, so its name matches the word used in every file (2.23). The safety check in `/setup-project` and the top-level CLAUDE.md recognise both the new and the old name, so a copy cloned before the rename is still protected. `/update-from-blueprint` uses the new address; GitHub forwards the old one.
+
+**2.25** 28 December 2026. Cloud threads of a Claude Project stay in use without a hard settings lock. Claude Code ignores a repository's permission rules there. Two other ways were considered and not chosen: writing the rules onto the cloud computer with a setup script (not promised by the documentation, and untested), and building apps in ordinary cloud sessions outside a Project (documented, untested). Instead: written rules in CLAUDE.md, no real keys in cloud threads, and GitHub branch protection (PLAN 4.1.4).

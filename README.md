@@ -1,6 +1,6 @@
 # A starter kit for non-technical folks to vibe code with good software development practices
 
-**0.1** Version 0.6, 28 December 2026.
+**0.1** Version 0.7, 28 December 2026.
 
 **0.2** Status: ready for first use. Tried once on Windows 11 with a web app. Not yet tried on a Mac or with a server app.
 
@@ -34,9 +34,27 @@
 
 **3.2** It also adds a check on GitHub that runs after every push. It uses GitHub's free monthly allowance of run time.
 
-**3.3** Optional: GitHub can block merging until the check passes ("branch protection"). This is free for a public repository, but may need a paid GitHub plan for a private one.
+**3.3** Recommended if you work in cloud threads: GitHub branch protection. It makes GitHub itself refuse to delete your `main` branch or overwrite its history, even if Claude makes a mistake. It is free for a public repository; a private one needs a paid GitHub plan. Not yet tried with the blueprint.
 
-**3.4** The settings lock (`.claude/settings.json`) only works when Claude Code starts inside your project's own folder. Tested on 28 December 2026 (Claude Code 2.1.114, Windows): started inside the project folder, it blocked reading `.env`, `cat .env` and `rm -rf` on a folder, each with a "denied by your permission settings" message. A Claude cloud session that started in the folder above the project did not apply it: Claude could read a `.env` file and delete a folder. The lock covers only the commands it lists, not every other way of doing the same thing.
+**3.3.1** On your project's GitHub page, click Settings, then Rulesets in the left sidebar (click Rulesets again if a sub-menu opens). Click "New ruleset", then "New branch ruleset".
+
+**3.3.2** Type a name, such as `Protect main`. Change "Disabled" to "Active".
+
+**3.3.3** Under "Target branches", click "Add a target" and choose the default branch.
+
+**3.3.4** Under "Branch protections", make sure "Restrict deletions" and "Block force pushes" are ticked. Leave the rest as they are, then click "Create". Pushing straight to `main` still works. Later, once others join, you can also require a pull request and a passing check before merging.
+
+**3.4** The settings lock (`.claude/settings.json`) is a list of actions Claude Code blocks or asks you about. Whether it works depends on where you use Claude Code.
+
+**3.4.1** On your computer, with Claude Code started inside your project's own folder: the lock works. Tested on 28 December 2026 (Claude Code 2.1.114, Windows): it blocked reading `.env`, `cat .env` and `rm -rf` on a folder.
+
+**3.4.2** In a cloud thread of a Claude Project: the lock does not work. Claude Code [ignores a repository's permission rules there](https://code.claude.com/docs/en/claude-projects#what-threads-pick-up-from-your-repositories). In our test on 28 December 2026, Claude could read a made-up `.env` file and delete a folder. Only the written rules in CLAUDE.md protect you, and they rely on Claude following them.
+
+**3.4.3** In an ordinary cloud session, outside a Project, with one repository: Claude Code's documentation says the "block" and "ask" rules [do apply](https://code.claude.com/docs/en/cloud-environments#what-carries-over-from-your-setup). We have not tested this.
+
+**3.4.4** Even where the lock works, it covers only the commands it lists, not every other way of doing the same thing.
+
+**3.5** Because of 3.4.2, in cloud threads: never put real keys in a `.env` file, a chat message or the cloud environment's variables, because Claude can read all three. Use made-up values while building. If a cloud thread must call a real service, ask Claude about a "network secret", which keeps the key outside the cloud computer. Ask Claude to push finished work often, because unpushed work has no backup.
 
 ## 4. Quick start
 

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Setup project
 
-**0.1** Version 1.6, 28 December 2026. Follows blueprint/PLAN.md sections 1 and 5.
+**0.1** Version 1.7, 28 December 2026. Follows blueprint/PLAN.md sections 1 and 5.
 
 **0.2** The owner running this is a non-technical product manager. Explain every step in plain English with an everyday analogy, spell out every acronym the first time, and give one small action at a time. Never say something works unless you ran it.
 
@@ -72,7 +72,7 @@ disable-model-invocation: true
 
 **7.4** A broken document: remove the version line from `docs/KNOWN-ISSUES.md`. The docs health check must fail. Then put it back.
 
-**7.5** A blocked command: settings only take effect in a new session. Create a made-up `.env` file (`EXAMPLE_KEY=made-up`), then ask the owner to start a new Claude Code session in this folder and ask Claude there to read it. The read must be refused. Then delete `.env`. If the owner prefers, leave this one for later and mark it "not yet watched" in the checklist.
+**7.5** A blocked command. First ask where the owner is working. In a cloud thread of a Claude Project the settings lock does not work, so skip this test, say so plainly, explain that only the written rules in CLAUDE.md protect them there and that real keys must stay out of cloud threads, and mark it "not protected in cloud threads" in the checklist. Anywhere else: settings only take effect in a new session. Create a made-up `.env` file (`EXAMPLE_KEY=made-up`), then ask the owner to start a new Claude Code session in this folder and ask Claude there to read it. The read must be refused. Then delete `.env`. If the owner prefers, leave this one for later and mark it "not yet watched" in the checklist.
 
 ## 8. Save to GitHub
 
@@ -88,6 +88,6 @@ disable-model-invocation: true
 
 **9.3** Every task: start by reading PROGRESS.md and KNOWN-ISSUES.md; walk every new or changed screen through the screen questions; agree tests from APP-SPEC.md before writing code; run `npm run check` before every push; update PROGRESS.md at the end of the session.
 
-**9.4** Risky changes: ask before pushing, installing, deleting or merging; run both reviewer helpers in `.claude/agents/` before pushing a larger change; never put real keys anywhere but `.env`.
+**9.4** Risky changes: ask before pushing, installing, deleting or merging; run both reviewer helpers in `.claude/agents/` before pushing a larger change; never put real keys anywhere but `.env` on the owner's own computer, and never in a cloud thread.
 
-**9.5** Still for the owner to do: describe the app in `docs/APP-SPEC.md` with Claude, first the screen flow, then every screen through the screen questions. Optional, once others join: turn on GitHub branch protection for `main` (this may need a public repository or a paid GitHub plan).
+**9.5** Still for the owner to do: describe the app in `docs/APP-SPEC.md` with Claude, first the screen flow, then every screen through the screen questions. Recommended, above all if they work in cloud threads: turn on GitHub branch protection for `main`, so GitHub refuses to delete it or overwrite its history (public repository, or a paid GitHub plan for a private one). Walk them through it: Settings, Rulesets, New ruleset, New branch ruleset; name it, set it to Active, add the default branch as the target, keep "Restrict deletions" and "Block force pushes" ticked, then Create.
