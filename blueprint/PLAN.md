@@ -1,6 +1,6 @@
 # Blueprint: one-command setup plan
 
-**0.1** Version 0.21, 20 December 2026. The change log is in section 7. This file, in the blueprint on GitHub, is the master copy (see 5.1).
+**0.1** Version 0.22, 28 December 2026. The change log is in section 7. This file, in the blueprint on GitHub, is the master copy (see 5.1).
 
 **0.2** This file says what we build, the rules it follows, and the fixed steps to build it (section 6). Where we left off is in [PROGRESS.md](PROGRESS.md). Open questions and past decisions are in [DECISIONS.md](DECISIONS.md).
 
@@ -170,6 +170,8 @@ plus the starter files for a web app (React with Vite) or a server (Node.js), fr
 **6.9** Mark the repository as a template on GitHub (Settings, then tick "Template repository").
 
 ## 7. Change log
+
+**7.22** Version 0.22, 28 December 2026: from the first real app. /setup-project 7.3 now makes a fake GitHub token with a correct checksum, because the secret scan ignores tokens without one; 5.1 drops the secretlint rules package, now built into secretlint. The settings lock did not apply in a cloud session that started above the project folder; README 3.4 says so, and the lock stays untested inside the project folder.
 
 **7.21** Version 0.21, 20 December 2026: wording made consistent and plainer across every blueprint file and template; no rule or behaviour changed. 0.3 added, defining the terms: "blueprint" is the whole repository, "templates" are the files in `templates/`, the person is "the owner", and someone using the finished app is "a user". Commands are called by their names, `/setup-project` and `/update-from-blueprint`, and "safeguards" replaces "safety checks". The repository is renamed WeiLieh/vibecode-repo-blueprint (DECISIONS 2.24); the refusal check (1.10) recognises both the new and the old name, and `/update-from-blueprint` (2.2) uses the new address.
 

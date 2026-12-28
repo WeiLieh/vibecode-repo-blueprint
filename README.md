@@ -1,6 +1,6 @@
 # A starter kit for non-technical folks to vibe code with good software development practices
 
-**0.1** Version 0.4, 20 December 2026.
+**0.1** Version 0.5, 28 December 2026.
 
 **0.2** Status: ready for first use. Tried once on Windows 11 with a web app. Not yet tried on a Mac or with a server app.
 
@@ -35,6 +35,8 @@
 **3.2** It also adds a check on GitHub that runs after every push. It uses GitHub's free monthly allowance of run time.
 
 **3.3** Optional: GitHub can block merging until the check passes ("branch protection"). This is free for a public repository, but may need a paid GitHub plan for a private one.
+
+**3.4** The settings lock (`.claude/settings.json`) only works when Claude Code starts inside your project's own folder. In a test on 28 December 2026, a Claude cloud session that started in the folder above the project did not apply it: Claude could read a `.env` file and delete a folder. Starting Claude Code inside the project folder has not been tested yet.
 
 ## 4. Quick start
 

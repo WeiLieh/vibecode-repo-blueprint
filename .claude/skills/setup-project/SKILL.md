@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Setup project
 
-**0.1** Version 1.5, 20 December 2026. Follows blueprint/PLAN.md sections 1 and 5.
+**0.1** Version 1.6, 28 December 2026. Follows blueprint/PLAN.md sections 1 and 5.
 
 **0.2** The owner running this is a non-technical product manager. Explain every step in plain English with an everyday analogy, spell out every acronym the first time, and give one small action at a time. Never say something works unless you ran it.
 
@@ -50,7 +50,7 @@ disable-model-invocation: true
 
 ## 5. Install the tools
 
-**5.1** Ask before installing. Then, for every project, run: `npm install --save-dev typescript eslint @eslint/js typescript-eslint vitest secretlint @secretlint/secretlint-rule-preset-recommend @types/node`.
+**5.1** Ask before installing. Then, for every project, run: `npm install --save-dev typescript eslint @eslint/js typescript-eslint vitest secretlint @types/node`. The secret scan's recommended rules are built into secretlint 14 and later, so no separate rules package is needed.
 
 **5.2** For a web app, also run `npm install react react-dom` and `npm install --save-dev vite @vitejs/plugin-react @types/react @types/react-dom`.
 
@@ -68,7 +68,7 @@ disable-model-invocation: true
 
 **7.2** A failing test: add `tests/broken.test.ts` with a test that expects 1 + 1 to equal 3. Then delete the file.
 
-**7.3** A fake secret: add `fake-secret.txt` holding a made-up key shaped like a real one, for example `ghp_` followed by 36 made-up letters and numbers. The secret scan must catch it. Then delete the file.
+**7.3** A fake secret: make `fake-secret.txt` holding a made-up GitHub token. Real GitHub tokens end in a built-in checksum, and the secret scan ignores tokens whose checksum is wrong, so random letters after `ghp_` are not caught. Make one with a correct checksum by running: `node -e "const c='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';let b='';for(let i=0;i<30;i++)b+=c[Math.floor(Math.random()*62)];let n=require('zlib').crc32(b),s='';while(n){s=c[n%62]+s;n=Math.floor(n/62)}console.log('ghp_'+b+s.padStart(6,'0'))" > fake-secret.txt`. It is made up and opens nothing. The secret scan must report "found GitHub Token". Then delete the file.
 
 **7.4** A broken document: remove the version line from `docs/KNOWN-ISSUES.md`. The docs health check must fail. Then put it back.
 
