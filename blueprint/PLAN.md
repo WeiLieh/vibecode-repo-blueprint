@@ -1,6 +1,6 @@
 # Blueprint: one-command setup plan
 
-**0.1** Version 0.23, 28 December 2026. The change log is in section 7. This file, in the blueprint on GitHub, is the master copy (see 5.1).
+**0.1** Version 0.24, 28 December 2026. The change log is in section 7. This file, in the blueprint on GitHub, is the master copy (see 5.1).
 
 **0.2** This file says what we build, the rules it follows, and the fixed steps to build it (section 6). Where we left off is in [PROGRESS.md](PROGRESS.md). Open questions and past decisions are in [DECISIONS.md](DECISIONS.md).
 
@@ -65,7 +65,7 @@ README.md                        the app's own short README
 plus the starter files for a web app (React with Vite) or a server (Node.js), from templates/_stacks/
 ```
 
-**3.2** The setup ends with a filled-in checklist in three parts (setup once, every task, risky changes). It says what passed, what failed, what is untested and what is still for the owner to do. One optional step for the owner, useful once others join: turn on GitHub branch protection for `main`, so merging needs a pull request and a passing check. This may need the project's repository to be public or on a paid GitHub plan.
+**3.2** The setup ends with a filled-in checklist in three parts (setup once, every task, risky changes). It says what passed, what failed, what is untested and what is still for the owner to do. One recommended step for the owner: turn on GitHub branch protection for `main`, so GitHub refuses to delete it or overwrite its history. Once others join, it can also require a pull request and a passing check before merging. This may need the project's repository to be public or on a paid GitHub plan.
 
 **3.3** Each of the five docs files has one job.
 
@@ -88,6 +88,8 @@ plus the starter files for a web app (React with Vite) or a server (Node.js), fr
 **4.1.2** Work may go straight to `main`, but the check must pass before every push. Pull requests are optional. The settings start strict. Allow: the check and read-only Git commands. Ask: `git push`, package installs, deleting a single file, merging. Deny: reading `.env` files (including through terminal commands such as `cat`), force-pushing, deleting whole folders, `git clean`, `git reset --hard`, and a placeholder folder for owner-only files. Personal settings (`.claude/settings.local.json`) stay out of Git.
 
 **4.1.3** Each lock has a matching sign in CLAUDE.md that says why, and tells Claude to stop and ask rather than look for a workaround. When an app first gets a deploy command, it gets a lock (ask or deny) and a sign in the same change.
+
+**4.1.4** The settings lock does not work in cloud threads of a Claude Project, because Claude Code ignores a repository's permission rules there. The signs in CLAUDE.md still apply but rely on Claude following them. So each project's CLAUDE.md says to act as if the lock were on, real keys never go into a cloud thread, and GitHub branch protection guards `main` from outside Claude.
 
 ### 4.2 Test-Driven Development (TDD)
 
@@ -170,6 +172,8 @@ plus the starter files for a web app (React with Vite) or a server (Node.js), fr
 **6.9** Mark the repository as a template on GitHub (Settings, then tick "Template repository").
 
 ## 7. Change log
+
+**7.24** Version 0.24, 28 December 2026: 4.1.4 added. The settings lock does not work in cloud threads of a Claude Project, by Claude Code's design and not because of the starting folder, as 7.22 suggested. Projects now say so and rely on the written rules, no real keys in the cloud, and GitHub branch protection (3.2, DECISIONS 2.25).
 
 **7.22** Version 0.22, 28 December 2026: from the first real app. /setup-project 7.3 now makes a fake GitHub token with a correct checksum, because the secret scan ignores tokens without one; 5.1 drops the secretlint rules package, now built into secretlint. The settings lock did not apply in a cloud session that started above the project folder; README 3.4 says so, and the lock stays untested inside the project folder.
 

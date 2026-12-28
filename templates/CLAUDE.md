@@ -1,6 +1,6 @@
 # CLAUDE.md: {{APP_NAME}}
 
-**0.1** Version 1.0, {{DATE}}. Made from project blueprint v{{BLUEPRINT_VERSION}}. This file is read at the start of every session.
+**0.1** Version 1.1, {{DATE}}. Made from project blueprint v{{BLUEPRINT_VERSION}}. This file is read at the start of every session.
 
 ## 1. Role
 
@@ -30,9 +30,9 @@
 
 **4.1.1** Show your plan and get my approval before changing files. Use plan mode for larger changes.
 
-**4.1.2** Ask before pushing, merging, installing packages or deleting a file. Warn me clearly before anything hard to undo. Never force-push, delete whole folders, or run `git clean` or `git reset --hard`. They cannot be undone, so the settings block them.
+**4.1.2** Ask before pushing, merging, installing packages or deleting a file. Warn me clearly before anything hard to undo. Never force-push, delete whole folders, or run `git clean` or `git reset --hard`. They cannot be undone. The settings block them where the settings lock applies (4.1.8).
 
-**4.1.3** Never put passwords, keys or other secrets in files or chat. Never read `.env` files or the `owner-only/` folder by any route, including terminal commands. They hold real secrets, so the settings block them. Use made-up data only.
+**4.1.3** Never put passwords, keys or other secrets in files or chat. Never read `.env` files or the `owner-only/` folder by any route, including terminal commands. They can hold real secrets. The settings block them where the settings lock applies (4.1.8). Use made-up data only.
 
 **4.1.4** Never claim something works unless it was run. Run `npm run check` before calling anything done.
 
@@ -41,6 +41,8 @@
 **4.1.6** Working straight on the main branch is fine, but `npm run check` must pass before every push. Pull requests are optional: use one when you want a review and the pull request template's tick-boxes.
 
 **4.1.7** If the settings block an action or ask about it, that is on purpose. Stop and ask me; never look for a workaround. When a deploy command is added, it gets the same treatment: a lock in the settings and a line here.
+
+**4.1.8** The settings lock does not work in cloud threads of a Claude Project, so nothing there stops you except these rules. Follow 4.1.2 and 4.1.3 exactly as if the lock were on: before any action the settings would block, stop and tell me; before any they would ask about, ask me first. Never put real keys in a cloud thread, its `.env` file or its environment variables. Offer to push finished work, so nothing is left only in the cloud.
 
 ### 4.2 Test-Driven Development (TDD)
 
