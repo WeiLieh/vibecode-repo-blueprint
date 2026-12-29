@@ -1,6 +1,6 @@
 # Blueprint: progress (handoff)
 
-**0.1** Version 0.10, 28 December 2026.
+**0.1** Version 0.11, 29 December 2026.
 
 **0.2** The handoff note: which build step in [PLAN.md](PLAN.md) section 6 we left off at, so the next session carries on from there. It is rewritten at the end of every session; Git keeps the old versions.
 
@@ -17,5 +17,7 @@
 **1.6** 20 December 2026: wording made consistent and plainer across every file (PLAN 7.21, DECISIONS 2.23). No rule or behaviour changed.
 
 **1.7** 28 December 2026: setup step 7.3 fixed. The suggested fake key (`ghp_` plus 36 random characters) is not caught by the secret scan, because it ignores GitHub tokens whose built-in checksum is wrong. 7.3 now makes a fake token with a correct checksum, checked 5 times against secretlint 15.5: caught every time. The separate rules package for secretlint is dropped from 5.1, because secretlint 14 and later include it.
+
+**1.8** 29 December 2026: every claim in the one-pager was tested against version 0.24, and the failures were fixed in version 0.25 (PLAN 7.25). Run again on Linux: the settings lock inside Claude Code 2.1.114 and 2.1.358 with scripted commands, the secret scan, both kinds of project twice in a row, each safeguard broken and undone, and Node.js 22.18.0. On Windows 11: the check passed, and the lock blocked 10 of 10 risky actions in each of 4 runs (one of them in auto mode, on 2.1.358 only). With Claude Code 2.1.114: a decision, its reason and a fault were saved and passed on to the next session in 3 of 3 runs; the update command explained every changed file and offered to save, in 1 of 1; the screen questions covered all 12 groups, in 1 of 1. Building one test at a time: yes in 1 of 2 runs, partly in the other. Not yet run: `/setup-project` typed for real since the script was added, the break of the GitHub check (8.3), and saving an unanswered question about the goal (screen questions 1.5.1).
 
 **1.3** Next time, continue from step 6.6: try /setup-project for real in a new app, then step 6.7 (fake project 2 from the README alone).

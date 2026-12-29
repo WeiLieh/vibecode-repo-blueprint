@@ -1,6 +1,6 @@
 # Blueprint: decisions
 
-**0.1** Version 0.17, 28 December 2026. First moved out of PLAN.md version 0.3 (old sections 5.6 and 5.7).
+**0.1** Version 0.18, 29 December 2026. First moved out of PLAN.md version 0.3 (old sections 5.6 and 5.7).
 
 **0.2** This file records open questions about the blueprint and the decisions already made, each with its date. What we build is in [PLAN.md](PLAN.md). A decision that changes the plan also needs a new PLAN.md version. Older entries keep the words used at the time, such as "blueprint repository" or "update command"; PLAN 0.3 gives today's terms.
 
@@ -69,3 +69,7 @@
 **2.24** 20 December 2026. The repository is renamed WeiLieh/vibecode-repo-blueprint, so its name matches the word used in every file (2.23). The safety check in `/setup-project` and the top-level CLAUDE.md recognise both the new and the old name, so a copy cloned before the rename is still protected. `/update-from-blueprint` uses the new address; GitHub forwards the old one.
 
 **2.25** 28 December 2026. Cloud threads of a Claude Project stay in use without a hard settings lock. Claude Code ignores a repository's permission rules there. Two other ways were considered and not chosen: writing the rules onto the cloud computer with a setup script (not promised by the documentation, and untested), and building apps in ordinary cloud sessions outside a Project (documented, untested). Instead: written rules in CLAUDE.md, no real keys in cloud threads, and GitHub branch protection (PLAN 4.1.4).
+
+**2.26** Proposed 29 December 2026, for the owner to confirm. The settings lock gains a script as well as its rules (PLAN 4.1.5). Longer lists of rules were considered and not chosen, because each rule matches one way of writing a command. The script blocks throwing away unsaved edits (`git restore`, `git checkout -- file`) and suggests `git stash`, which keeps a copy.
+
+**2.27** Proposed 29 December 2026, for the owner to confirm. Notes about decisions and problems are saved without a separate approval (PLAN 4.3.6). Asking first lost them when the owner left before answering. The requirements in APP-SPEC.md still need approval.
