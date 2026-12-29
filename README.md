@@ -48,7 +48,7 @@
 
 **3.4** The settings lock (`.claude/settings.json`) and the script `.claude/hooks/lock.mjs` block or ask about risky actions. Whether it works depends on where you use Claude Code.
 
-**3.4.1** On your computer, with Claude Code started inside your project's own folder: the lock works. On 28 December 2026 testing found gaps in it, such as `grep -r` showing the passwords in `.env`, so on 29 December 2026 the script was added. In a test with Claude Code 2.1.114 and 2.1.358 on Linux it then blocked all 17 risky actions tried, including the ones that got through before. The script has not been tried on Windows yet. To check it yourself, ask Claude to test the settings lock.
+**3.4.1** On your computer, with Claude Code started inside your project's own folder: the lock works. On 28 December 2026 testing found gaps in it, such as `grep -r` showing the passwords in `.env`, so on 29 December 2026 the script was added. In a test with Claude Code 2.1.114 and 2.1.358 on Linux it then blocked all 16 risky actions tried, including the ones that got through before. The script has not been tried on Windows yet. To check it yourself, ask Claude to test the settings lock.
 
 **3.4.2** In a cloud thread of a Claude Project: the lock does not work. Claude Code [ignores a repository's permission rules there](https://code.claude.com/docs/en/claude-projects#what-threads-pick-up-from-your-repositories). In our test on 28 December 2026, Claude could read a made-up `.env` file and delete a folder. Only the written rules in CLAUDE.md protect you, and they rely on Claude following them.
 
