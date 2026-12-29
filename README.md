@@ -1,4 +1,4 @@
-# A starter kit for non-technical folks to vibe code with good software development practices
+# A starter kit for non-technical folks to vibe code spec-first, using automatic tests and built-in safety checks
 
 **0.1** Version 0.9, 29 December 2026.
 
