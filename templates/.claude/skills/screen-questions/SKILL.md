@@ -25,7 +25,7 @@ description: Walk every screen in the app's screen flow through a full list of r
 
 **1.5** After the last screen, do the whole-app pass in section 3, and show the owner the result of each point, 3.1 to 3.4, naming any requirements that conflict. Do this even for an app with one screen. The screen questions are not finished until the owner has seen it.
 
-**1.5.1** If the answers no longer fit the goal, the users or what is out of scope, do not reword those sections. Say what no longer fits, and ask.
+**1.5.1** If the answers no longer fit the goal, the users or what is out of scope, do not reword those sections. Say what no longer fits, and ask. If the owner does not answer, save the question in section 8.
 
 **1.6** End with a short table: screen, number of requirements, open questions left. A screen is done when every group in section 2 has an answer, a requirement, "not needed" or an open question.
 
