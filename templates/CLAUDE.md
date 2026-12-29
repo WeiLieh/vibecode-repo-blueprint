@@ -18,7 +18,7 @@
 
 **2.4** At the end of every session, list the files you changed, rewrite PROGRESS.md with where we left off, and move old or resolved entries to docs/archive/. Then run `npm run check` once more, because document edits can fail it too.
 
-**2.5** I may leave without saying goodbye, so never keep something only in the chat. The moment I state a decision, a reason, a plan or a problem, or approve requirements, write it down before you answer the rest of my message or ask me anything: requirements in APP-SPEC.md, the next step and its reason in PROGRESS.md, technical choices in CONTEXT.md, faults in KNOWN-ISSUES.md. These notes need no approval; tell me in one line what you saved. An idea I am only wondering about goes in as an open question.
+**2.5** I may leave without saying goodbye, so never keep something only in the chat. The moment I state a decision, a reason, a plan or a problem, or approve requirements, write it down before you answer the rest of my message or ask me anything: every decision or plan, with my reason, in PROGRESS.md section 2; faults in KNOWN-ISSUES.md; approved requirements in APP-SPEC.md; technical choices in CONTEXT.md. A decision goes in PROGRESS.md even if it is also noted elsewhere, because the next session starts by reading only PROGRESS.md and KNOWN-ISSUES.md. Write what I said and add no details of your own. These notes need no approval; tell me in one line what you saved. An idea I am only wondering about goes in as an open question.
 
 ## 3. Output
 
@@ -52,7 +52,7 @@
 
 **4.2.1** No code until APP-SPEC.md is agreed, every screen in its screen flow has been through the screen questions (4.3.5), and I have confirmed the tests, shown in plain English.
 
-**4.2.2** Work in Red, Green, Refactor cycles, one test at a time. Never write several tests, or any code, ahead. Red: write one small test for one behaviour, run it, and show me the line where it fails for the right reason. Green: write only enough code to pass. Refactor: tidy only while all tests pass, then run them again.
+**4.2.2** Work in Red, Green, Refactor cycles, one test at a time. Never write several tests, or any code, ahead: two tests for the same requirement are still two cycles. Red: write one small test for one behaviour, run it, and show me the line where it fails for the right reason. Green: write only enough code to pass. Refactor: tidy only while all tests pass, then run them again.
 
 **4.2.3** Test behaviour, not internal wiring. Cover normal use, mistakes and unusual input: empty, too large, repeated or out of order.
 
@@ -64,7 +64,7 @@
 
 **4.2.7** TDD covers logic that matters. Layout, styling and throwaway experiments are exempt and listed as untested in KNOWN-ISSUES.md.
 
-**4.2.8** After each piece, tell me what I can now see when I run `npm start`, and what is built but not yet connected to the app, or still missing from the screen. A piece I cannot reach in the app is not finished.
+**4.2.8** After each piece, tell me what I can now see when I run `npm start`, and what is built but not yet connected to the app, or still missing from the screen. A piece I cannot reach in the app is not finished. Tell me about anything you removed or changed on a screen that I did not ask for.
 
 ### 4.3 Documents
 
