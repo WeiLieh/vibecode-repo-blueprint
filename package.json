@@ -2,7 +2,7 @@
   "name": "vibecode-repo-blueprint",
   "private": true,
   "type": "module",
-  "description": "Blueprint's own test setup: runs the docs health check on the templates. Removed by /setup-project.",
+  "description": "Blueprint's own test setup: runs the templates' own tests (docs health, settings lock and spec links). Removed by /setup-project.",
   "scripts": {
     "test": "vitest run"
   },

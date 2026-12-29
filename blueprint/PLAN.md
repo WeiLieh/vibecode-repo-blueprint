@@ -1,6 +1,6 @@
 # Blueprint: one-command setup plan
 
-**0.1** Version 0.25, 29 December 2026. The change log is in section 7. This file, in the blueprint on GitHub, is the master copy (see 5.1).
+**0.1** Version 0.26, 29 December 2026. The change log is in section 7. This file, in the blueprint on GitHub, is the master copy (see 5.1).
 
 **0.2** This file says what we build, the rules it follows, and the fixed steps to build it (section 6). Where we left off is in [PROGRESS.md](PROGRESS.md). Open questions and past decisions are in [DECISIONS.md](DECISIONS.md).
 
@@ -88,7 +88,7 @@ plus the starter files for a web app (React with Vite) or a server (Node.js), fr
 
 **4.1.1** Any rule whose breach could cause real damage gets a lock (in the settings or on GitHub) and a sign (in CLAUDE.md). A rule that needs judgement gets a tick-box in the pull request template.
 
-**4.1.2** Work may go straight to `main`, but the check must pass before every push. Pull requests are optional. The settings start strict. Allow: the check and read-only Git commands. Ask: `git push`, package installs, deleting a single file, merging. Deny: reading `.env` files (including through terminal commands such as `cat`), force-pushing, deleting whole folders, `git clean`, `git reset --hard`, and a placeholder folder for owner-only files. Personal settings (`.claude/settings.local.json`) stay out of Git.
+**4.1.2** Work may go straight to `main`, but the check must pass before every push. Pull requests are optional. The settings start strict. Allow: the check and read-only Git commands. Ask: `git push`, package installs, deleting a single file, merging. Deny: reading `.env` and other common password files (including through terminal commands such as `cat` or a search), force-pushing, deleting whole folders, throwing away unsaved edits or stashed work, force-deleting a branch, `git clean`, `git reset --hard`, and a placeholder folder for owner-only files. Personal settings (`.claude/settings.local.json`) stay out of Git.
 
 **4.1.3** Each lock has a matching sign in CLAUDE.md that says why, and tells Claude to stop and ask rather than look for a workaround. When an app first gets a deploy command, it gets a lock (ask or deny) and a sign in the same change.
 
@@ -183,6 +183,8 @@ plus the starter files for a web app (React with Vite) or a server (Node.js), fr
 **6.9** Mark the repository as a template on GitHub (Settings, then tick "Template repository").
 
 ## 7. Change log
+
+**7.26** Version 0.26, 29 December 2026: descriptions matched to what version 0.25 does; no safeguard or rule changed. 4.1.2 lists everything the settings lock now blocks, the README explains `/update-from-blueprint` (4.5), the spec-compliance-checker's description says it reads the code as well as the tests, and PROGRESS and DECISIONS are brought up to date.
 
 **7.25** Version 0.25, 29 December 2026: fixes for the failures found when every claim in the one-pager was tested against version 0.24. Settings lock: script added (4.1.5), `.env.example` can be read again, and other common password files are covered. Secret scan: rules added for ordinary passwords, keys and passwords in addresses. Setup: done by a script (5.2.1), asks for Node.js 22.18, tests the lock with a command only the lock can stop, and breaks the style check, type check and GitHub check too. Server starter: answers in a browser, and its check no longer fails the second time (the tests copied into `dist/` were run again). Both starters have `npm start`. Notes saved at once (4.3.6), one test at a time (CLAUDE template 4.2.2), reviewer reminder (4.1.6), spec link check (3.1), a 12-group table for every screen, and an update command that lists every changed file and always ends by offering to save.
 
