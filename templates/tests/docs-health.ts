@@ -80,6 +80,7 @@ export const REQUIRED_FILES = [
   "docs/KNOWN-ISSUES.md",
   "docs/ERROR-LOG.md",
   ".claude/settings.json",
+  ".claude/hooks/lock.mjs",
   ".claude/agents/privacy-security-reviewer.md",
   ".claude/agents/spec-compliance-checker.md",
 ];

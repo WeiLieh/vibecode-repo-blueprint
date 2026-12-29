@@ -10,7 +10,7 @@
 
 **1.2** App type: {{STACK}}.
 
-**1.3** Checks: ESLint (style), TypeScript (types), Vitest (tests), secretlint (secrets). `npm run check` runs them all, plus the build.
+**1.3** Checks: ESLint (style), TypeScript (types), Vitest (tests), secretlint (secrets). `npm run check` runs them all, plus the build. Node.js 22.18 or newer.
 
 ## 2. Services and hosting
 

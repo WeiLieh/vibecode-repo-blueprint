@@ -1,6 +1,6 @@
 # Blueprint: one-command setup plan
 
-**0.1** Version 0.24, 28 December 2026. The change log is in section 7. This file, in the blueprint on GitHub, is the master copy (see 5.1).
+**0.1** Version 0.25, 29 December 2026. The change log is in section 7. This file, in the blueprint on GitHub, is the master copy (see 5.1).
 
 **0.2** This file says what we build, the rules it follows, and the fixed steps to build it (section 6). Where we left off is in [PROGRESS.md](PROGRESS.md). Open questions and past decisions are in [DECISIONS.md](DECISIONS.md).
 
@@ -18,7 +18,7 @@
 
 **1.5** It uses made-up data only, and never puts secrets in files or chat.
 
-**1.6** It proves each safeguard works: it breaks something on purpose (a failing test, a fake secret, a blocked command), the owner watches the safeguard catch it, and then it undoes the break.
+**1.6** It proves each safeguard works: it breaks something on purpose (a failing test, a style mistake, a wrong type, a fake key, a made-up password, a broken document, a blocked command, a red check on GitHub), the owner watches the safeguard catch it, and then it undoes the break.
 
 **1.7** It checks the official documentation for anything that may have changed.
 
@@ -45,7 +45,8 @@
 ```
 CLAUDE.md                        Role, Goal, Output, Guardrails, Extra Context; 100 lines at most; carries a "blueprint vX.Y" line
 .claude/settings.json            the settings lock: allow, ask and deny rules
-.claude/skills/update-from-blueprint/SKILL.md   /update-from-blueprint (2.2)
+.claude/hooks/lock.mjs           the settings lock's script: catches other ways of doing what the rules deny (4.1.5); lock.d.mts describes it to the type check
+.claude/skills/update-from-blueprint/SKILL.md   /update-from-blueprint (2.2), with compare.mjs, which lists every file that differs
 .claude/skills/screen-questions/SKILL.md        the requirement questions asked for every screen (4.4.6)
 .claude/agents/
   privacy-security-reviewer.md   read-only reviewer helper
@@ -58,6 +59,8 @@ docs/
   archive/                       old and resolved entries move here, each stating the version it came from
 tests/docs-health.test.ts        docs health check: broken links, required files, size limits, version lines, repeated numbers, bullets, CLAUDE.md headings in order
 tests/docs-health.ts             the rules the docs health check uses
+tests/settings-lock.test.ts      what the settings lock must block, and what it must leave alone
+tests/spec-links.test.ts         finds switched-off tests, and tests for requirements the spec does not have (rules in spec-links.ts)
 package.json                     the check = lint + type check + tests + build + secret scan
 eslint.config.js  tsconfig.json  .secretlintrc.json  .secretlintignore   settings for each tool
 .gitignore  .gitattributes  .env.example   keep .env, personal settings and build output out of Git
@@ -91,6 +94,10 @@ plus the starter files for a web app (React with Vite) or a server (Node.js), fr
 
 **4.1.4** The settings lock does not work in cloud threads of a Claude Project, because Claude Code ignores a repository's permission rules there. The signs in CLAUDE.md still apply but rely on Claude following them. So each project's CLAUDE.md says to act as if the lock were on, real keys never go into a cloud thread, and GitHub branch protection guards `main` from outside Claude.
 
+**4.1.5** Permission rules match the wording of a command, so they miss other ways of writing it. A script that Claude Code runs before each command, file read and search (`.claude/hooks/lock.mjs`) closes the gaps found by testing. It has its own tests in every project. It is a safety net, not a wall: it cannot see inside a script file that a command runs. `echo settings-lock-test` is a harmless command that it always blocks, so anyone can see whether the lock is on.
+
+**4.1.6** A larger push (200 changed lines or more) that the reviewer helpers have not seen is stopped once with a reminder; after that the owner decides.
+
 ### 4.2 Test-Driven Development (TDD)
 
 **4.2.1** All code is built with TDD, in short Red, Green, Refactor cycles. Red: write one small test for one behaviour and watch it fail for the right reason, since a test that has never failed may test nothing. Green: write only enough code to make it pass. Refactor: tidy only while all tests pass, and run them again afterwards.
@@ -121,6 +128,8 @@ plus the starter files for a web app (React with Vite) or a server (Node.js), fr
 
 **4.3.5** At the start of a session, Claude reads only PROGRESS.md and KNOWN-ISSUES.md.
 
+**4.3.6** Decisions, reasons, plans, problems and approved requirements are written down the moment the owner states them, without a separate approval, because the owner may leave without ending the session.
+
 ### 4.4 The app spec (APP-SPEC.md)
 
 **4.4.1** APP-SPEC.md says in plain English what is being built and what "done" looks like, so tests can be written from it and any change of scope is visible.
@@ -140,6 +149,8 @@ plus the starter files for a web app (React with Vite) or a server (Node.js), fr
 **5.1** The blueprint on GitHub is the master copy, and is marked as a GitHub template repository. It holds a neutral placeholder CLAUDE.md, the `blueprint/` folder (its working rules, PLAN.md, DECISIONS.md and PROGRESS.md), `/setup-project` and the templates.
 
 **5.2** `/setup-project` lives at `.claude/skills/setup-project/SKILL.md`, so every project made from the blueprint has it straight away. It runs only when the owner types it (`disable-model-invocation: true`). Checked against the Claude Code documentation on 14 December 2026: skills are the recommended format for new commands, and older `.claude/commands/` files still work.
+
+**5.2.1** The file work of the setup is done by a script next to it, `setup.mjs`, not by Claude copying files by hand, so every project comes out the same. It prints its plan first, and deletes the blueprint's files only after the new ones are written and checked.
 
 **5.3** The templates live in `templates/`, laid out exactly as they will sit in a new project (3.1). The starter files for each kind of app live in `templates/_stacks/web/` and `templates/_stacks/server/`; only the chosen one is copied.
 
@@ -172,6 +183,8 @@ plus the starter files for a web app (React with Vite) or a server (Node.js), fr
 **6.9** Mark the repository as a template on GitHub (Settings, then tick "Template repository").
 
 ## 7. Change log
+
+**7.25** Version 0.25, 29 December 2026: fixes for the failures found when every claim in the one-pager was tested against version 0.24. Settings lock: script added (4.1.5), `.env.example` can be read again, and other common password files are covered. Secret scan: rules added for ordinary passwords, keys and passwords in addresses. Setup: done by a script (5.2.1), asks for Node.js 22.18, tests the lock with a command only the lock can stop, and breaks the style check, type check and GitHub check too. Server starter: answers in a browser, and its check no longer fails the second time (the tests copied into `dist/` were run again). Both starters have `npm start`. Notes saved at once (4.3.6), one test at a time (CLAUDE template 4.2.2), reviewer reminder (4.1.6), spec link check (3.1), a 12-group table for every screen, and an update command that lists every changed file and always ends by offering to save.
 
 **7.24** Version 0.24, 28 December 2026: 4.1.4 added. The settings lock does not work in cloud threads of a Claude Project, by Claude Code's design and not because of the starting folder, as 7.22 suggested. Projects now say so and rely on the written rules, no real keys in the cloud, and GitHub branch protection (3.2, DECISIONS 2.25).
 

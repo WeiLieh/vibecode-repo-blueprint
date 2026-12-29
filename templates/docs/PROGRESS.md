@@ -2,7 +2,7 @@
 
 **0.1** Version 0.1, {{DATE}}.
 
-**0.2** The handoff note: where the last session left off and what comes next. Rewritten at the end of every session, keeping the last few sessions; older ones move to docs/archive/.
+**0.2** The handoff note: where the last session left off and what comes next. A decision about what comes next is added the moment it is made. Rewritten at the end of every session, keeping the last few sessions; older ones move to docs/archive/.
 
 ## 1. Latest handoff
 

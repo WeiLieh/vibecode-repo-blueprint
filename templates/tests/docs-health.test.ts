@@ -21,7 +21,8 @@ describe("version line", () => {
     expect(checkVersionLine(good)).toEqual([]);
   });
   it("passes a template whose date is still a blank", () => {
-    expect(checkVersionLine("# T\n\n**0.1** Version 0.1, {{DATE}}.\n")).toEqual([]);
+    // Written in two parts so that the setup, which fills in every blank, leaves this one alone.
+    expect(checkVersionLine("# T\n\n**0.1** Version 0.1, {" + "{DATE}}.\n")).toEqual([]);
   });
   it("fails a document with no version line", () => {
     expect(checkVersionLine("# Title\n\n**1.1** Text.\n")).toEqual(["no version line"]);

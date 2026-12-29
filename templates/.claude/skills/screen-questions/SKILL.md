@@ -5,7 +5,7 @@ description: Walk every screen in the app's screen flow through a full list of r
 
 # Screen questions
 
-**0.1** Version 1.0, {{DATE}}. Made from project blueprint v{{BLUEPRINT_VERSION}}.
+**0.1** Version 1.1, {{DATE}}. Made from project blueprint v{{BLUEPRINT_VERSION}}.
 
 **0.2** Why this exists: a spec written as a short list of features leaves gaps that only show up once code is written, such as what a screen shows before there is any data, or what happens when a save fails. Asking the same full set of questions for every screen catches those gaps while they are still cheap to fix: a sentence in the spec instead of a rewrite of the code.
 
@@ -17,11 +17,13 @@ description: Walk every screen in the app's screen flow through a full list of r
 
 **1.2** Take one screen at a time, in flow order. Go through every group in section 2. Skip a question only when the spec already answers it. Write "not needed" for a question that does not apply, so it is clear it was asked rather than missed.
 
-**1.3** Turn each answer into one or more requirements under that screen in APP-SPEC.md section 6: each one observable, one idea, with a permanent number, for example "6.2.4 S2: when the list is empty, the screen says 'No drinks logged today' and shows the Add button". Show the new requirements and get the owner's approval first, then raise the version and add a dated change note.
+**1.2.1** Before leaving a screen, show the owner a table with one row for each of the 12 groups, 2.1 to 2.12, in order: the group, and its requirement numbers, open question numbers or "not needed". A group with an empty row has been missed: ask it now. Do this for every screen, even when the owner asks for several screens at once.
+
+**1.3** Turn each answer into one or more requirements under that screen in APP-SPEC.md section 6: each one observable, one idea, with a permanent number, for example "6.2.4 S2: when the list is empty, the screen says 'No drinks logged today' and shows the Add button". Show the new requirements and get the owner's approval first, then save them straight away, before asking about the next screen, raise the version and add a dated change note. If the approval comes with another request, save first.
 
 **1.4** Put every question the owner cannot answer yet in APP-SPEC.md section 8 (Open questions), naming the screen, for example "S3: what happens to today's total after midnight?".
 
-**1.5** After the last screen, do the whole-app pass in section 3.
+**1.5** After the last screen, do the whole-app pass in section 3, and show the owner the result of each point, 3.1 to 3.4, naming any requirements that conflict.
 
 **1.6** End with a short table: screen, number of requirements, open questions left. A screen is done when every group in section 2 has an answer, a requirement, "not needed" or an open question.
 

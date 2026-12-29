@@ -1,6 +1,6 @@
 # Blueprint: progress (handoff)
 
-**0.1** Version 0.10, 28 December 2026.
+**0.1** Version 0.11, 29 December 2026.
 
 **0.2** The handoff note: which build step in [PLAN.md](PLAN.md) section 6 we left off at, so the next session carries on from there. It is rewritten at the end of every session; Git keeps the old versions.
 
@@ -17,5 +17,7 @@
 **1.6** 20 December 2026: wording made consistent and plainer across every file (PLAN 7.21, DECISIONS 2.23). No rule or behaviour changed.
 
 **1.7** 28 December 2026: setup step 7.3 fixed. The suggested fake key (`ghp_` plus 36 random characters) is not caught by the secret scan, because it ignores GitHub tokens whose built-in checksum is wrong. 7.3 now makes a fake token with a correct checksum, checked 5 times against secretlint 15.5: caught every time. The separate rules package for secretlint is dropped from 5.1, because secretlint 14 and later include it.
+
+**1.8** 29 December 2026: every claim in the one-pager was tested against version 0.24, and the failures were fixed in version 0.25 (PLAN 7.25). Run again on Linux: the settings lock inside Claude Code 2.1.114 and 2.1.358 with scripted commands, the secret scan, both kinds of project twice in a row, each safeguard broken and undone, and Node.js 22.18.0. Not yet run: the new script on Windows, and how Claude follows the new written rules (CLAUDE template 2.5, 4.2.2 and 4.2.8, screen questions 1.2.1, update command 0.8).
 
 **1.3** Next time, continue from step 6.6: try /setup-project for real in a new app, then step 6.7 (fake project 2 from the README alone).

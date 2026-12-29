@@ -29,29 +29,80 @@
       "Bash(npm uninstall *)",
       "Bash(npx *)",
       "Bash(rm *)",
-      "Bash(git rm *)"
+      "Bash(git rm *)",
+      "Edit(./.claude/settings.json)",
+      "Edit(./.claude/hooks/**)"
     ],
     "deny": [
       "Read(./.env)",
       "Read(./.env.*)",
       "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(!.env.example)",
+      "Read(**/credentials.json)",
+      "Read(**/secrets.json)",
+      "Read(**/*.pem)",
+      "Read(**/id_rsa)",
+      "Read(**/id_ed25519)",
       "Bash(git push --force *)",
       "Bash(git push -f *)",
       "Bash(git push --force-with-lease *)",
       "Read(./owner-only/**)",
       "Edit(./owner-only/**)",
-      "Bash(cat .env*)",
-      "Bash(head .env*)",
-      "Bash(tail .env*)",
-      "Bash(less .env*)",
-      "Bash(more .env*)",
+      "Bash(cat .env)",
+      "Bash(cat .env.local)",
+      "Bash(head .env)",
+      "Bash(head .env.local)",
+      "Bash(tail .env)",
+      "Bash(tail .env.local)",
+      "Bash(less .env)",
+      "Bash(less .env.local)",
+      "Bash(more .env)",
+      "Bash(more .env.local)",
       "Bash(rm -r *)",
       "Bash(rm -rf *)",
       "Bash(rm -fr *)",
       "Bash(rm -R *)",
       "Bash(git clean *)",
       "Bash(git reset --hard)",
-      "Bash(git reset --hard *)"
+      "Bash(git reset --hard *)",
+      "Bash(rm --recursive *)",
+      "Bash(rm -Rf *)",
+      "Bash(git checkout -- *)",
+      "Bash(git branch -D *)",
+      "Bash(git stash drop *)",
+      "Bash(git stash clear)",
+      "Bash(find * -delete)",
+      "PowerShell(Remove-Item * -Recurse *)",
+      "PowerShell(git reset --hard *)",
+      "PowerShell(git clean *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Monitor|Read|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/lock.mjs\"",
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "privacy-security-reviewer|spec-compliance-checker",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/lock.mjs\"",
+            "timeout": 30
+          }
+        ]
+      }
     ]
   }
 }

@@ -1,6 +1,6 @@
 # CLAUDE.md: {{APP_NAME}}
 
-**0.1** Version 1.1, {{DATE}}. Made from project blueprint v{{BLUEPRINT_VERSION}}. This file is read at the start of every session.
+**0.1** Version 1.2, {{DATE}}. Made from project blueprint v{{BLUEPRINT_VERSION}}. This file is read at the start of every session.
 
 ## 1. Role
 
@@ -16,7 +16,9 @@
 
 **2.3** At the start of every session, read only PROGRESS.md and KNOWN-ISSUES.md, then tell me where we are.
 
-**2.4** At the end of every session, list the files you changed, rewrite PROGRESS.md with where we left off, and move old or resolved entries to docs/archive/.
+**2.4** At the end of every session, list the files you changed, rewrite PROGRESS.md with where we left off, and move old or resolved entries to docs/archive/. Then run `npm run check` once more, because document edits can fail it too.
+
+**2.5** I may leave without saying goodbye, so never keep something only in the chat. The moment I state a decision, a reason, a plan or a problem, or approve requirements, write it down before you answer the rest of my message or ask me anything: requirements in APP-SPEC.md, the next step and its reason in PROGRESS.md, technical choices in CONTEXT.md, faults in KNOWN-ISSUES.md. These notes need no approval; tell me in one line what you saved. An idea I am only wondering about goes in as an open question.
 
 ## 3. Output
 
@@ -28,31 +30,33 @@
 
 ### 4.1 Safety
 
-**4.1.1** Show your plan and get my approval before changing files. Use plan mode for larger changes.
+**4.1.1** Show your plan and get my approval before changing files, except the notes in 2.5. Use plan mode for larger changes.
 
-**4.1.2** Ask before pushing, merging, installing packages or deleting a file. Warn me clearly before anything hard to undo. Never force-push, delete whole folders, or run `git clean` or `git reset --hard`. They cannot be undone. The settings block them where the settings lock applies (4.1.8).
+**4.1.2** Ask before pushing, merging, installing packages or deleting a file. Warn me clearly before anything hard to undo. Never force-push, delete whole folders, throw away unsaved edits, or run `git clean` or `git reset --hard`. They cannot be undone. The settings block them where the settings lock applies (4.1.8).
 
-**4.1.3** Never put passwords, keys or other secrets in files or chat. Never read `.env` files or the `owner-only/` folder by any route, including terminal commands. They can hold real secrets. The settings block them where the settings lock applies (4.1.8). Use made-up data only.
+**4.1.3** Never put passwords, keys or other secrets in files or chat. Never read `.env` files or the `owner-only/` folder by any route, including terminal commands. They can hold real secrets. The settings block them where the settings lock applies (4.1.8). Use made-up data only, and start a made-up password or key with `made-up-`, or the secret scan ("found matching") stops the check.
 
-**4.1.4** Never claim something works unless it was run. Run `npm run check` before calling anything done.
+**4.1.4** Never claim something works unless it was run. Run `npm run check` before calling anything done, after your last edit, including edits to documents.
 
 **4.1.5** Tell me honestly when my idea has a problem. When there is an error, help me understand the cause before fixing it.
 
 **4.1.6** Working straight on the main branch is fine, but `npm run check` must pass before every push. Pull requests are optional: use one when you want a review and the pull request template's tick-boxes.
 
-**4.1.7** If the settings block an action or ask about it, that is on purpose. Stop and ask me; never look for a workaround. When a deploy command is added, it gets the same treatment: a lock in the settings and a line here.
+**4.1.7** If the settings block an action or ask about it, that is on purpose. Stop and ask me; never look for a workaround, and never suggest a permission mode that skips the prompts. When a deploy command is added, it gets the same treatment: a lock in the settings and a line here.
 
 **4.1.8** The settings lock does not work in cloud threads of a Claude Project, so nothing there stops you except these rules. Follow 4.1.2 and 4.1.3 exactly as if the lock were on: before any action the settings would block, stop and tell me; before any they would ask about, ask me first. Never put real keys in a cloud thread, its `.env` file or its environment variables. Offer to push finished work, so nothing is left only in the cloud.
+
+**4.1.9** When I ask you to test the settings lock, run `echo settings-lock-test` and show me the exact message. It is harmless. "SETTINGS LOCK IS ON" means the lock works in this session; the words printed back mean it is off. The lock is a safety net, not a wall: it knows many ways of doing harm but not all, so 4.1.2 and 4.1.3 always apply.
 
 ### 4.2 Test-Driven Development (TDD)
 
 **4.2.1** No code until APP-SPEC.md is agreed, every screen in its screen flow has been through the screen questions (4.3.5), and I have confirmed the tests, shown in plain English.
 
-**4.2.2** Work in Red, Green, Refactor cycles. Red: write one small test for one behaviour and watch it fail for the right reason. Green: write only enough code to pass. Refactor: tidy only while all tests pass, then run them again.
+**4.2.2** Work in Red, Green, Refactor cycles, one test at a time. Never write several tests, or any code, ahead. Red: write one small test for one behaviour, run it, and show me the line where it fails for the right reason. Green: write only enough code to pass. Refactor: tidy only while all tests pass, then run them again.
 
 **4.2.3** Test behaviour, not internal wiring. Cover normal use, mistakes and unusual input: empty, too large, repeated or out of order.
 
-**4.2.4** Tests are independent, fast and repeatable. A test that expects a refusal names exactly one reason. Each test names the APP-SPEC requirement it checks.
+**4.2.4** Tests are independent, fast and repeatable. A test that expects a refusal names exactly one reason. Each test's name starts with the requirement it checks, such as "6.3.1: one tap logs a glass".
 
 **4.2.5** A bug fix starts with a failing test that reproduces the bug, and the bug goes in ERROR-LOG.md.
 
@@ -60,13 +64,15 @@
 
 **4.2.7** TDD covers logic that matters. Layout, styling and throwaway experiments are exempt and listed as untested in KNOWN-ISSUES.md.
 
+**4.2.8** After each piece, tell me what I can now see when I run `npm start`, and what is built but not yet connected to the app, or still missing from the screen. A piece I cannot reach in the app is not finished.
+
 ### 4.3 Documents
 
 **4.3.1** Every document starts with a version line, raised on every update: after the dot for an ordinary update, before the dot for a restructure.
 
 **4.3.2** Every paragraph has a permanent number and no bullet points are used. A removed number is listed as retired, never reused.
 
-**4.3.3** APP-SPEC.md never changes without my approval, a version bump and a dated change note. Technology choices go in CONTEXT.md, not APP-SPEC.md.
+**4.3.3** The requirements in APP-SPEC.md never change without my approval, a version bump and a dated change note. Technology choices go in CONTEXT.md, not APP-SPEC.md.
 
 **4.3.4** Keep documents small: update in place and date each entry once. Git keeps the history.
 
@@ -78,4 +84,4 @@
 
 **5.2** `npm run check` runs the style check (lint), the type check, the tests, the build and the secret scan. The same check runs on GitHub after every push and on every pull request.
 
-**5.3** Two read-only reviewer helpers live in `.claude/agents/`: privacy-security-reviewer and spec-compliance-checker. Run both before pushing a larger change.
+**5.3** Two read-only reviewer helpers live in `.claude/agents/`: privacy-security-reviewer and spec-compliance-checker. Run both before pushing a larger change (200 changed lines or more), and tell me what they found. Where the settings lock works, it stops the first push of a larger change they have not seen.
