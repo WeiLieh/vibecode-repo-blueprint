@@ -1,6 +1,6 @@
 # A starter kit for non-technical folks to vibe code with good software development practices
 
-**0.1** Version 0.8, 29 December 2026.
+**0.1** Version 0.9, 29 December 2026.
 
 **0.2** Status: ready for first use. Tried on Windows 11 and in Claude's cloud (Linux) with a web app. A server app has been set up and checked, but not yet built further. Not yet tried on a Mac or on Windows 10.
 
@@ -48,7 +48,7 @@
 
 **3.4** The settings lock (`.claude/settings.json`) and the script `.claude/hooks/lock.mjs` block or ask about risky actions. Whether it works depends on where you use Claude Code.
 
-**3.4.1** On your computer, with Claude Code started inside your project's own folder: the lock works. On 28 December 2026 testing found gaps in it, such as `grep -r` showing the passwords in `.env`, so on 29 December 2026 the script was added. It then blocked every risky action tried, including the ones that got through before: 16 on Linux, and 10 on Windows 11, with Claude Code 2.1.114 and 2.1.358. To check it yourself, ask Claude to test the settings lock.
+**3.4.1** On your computer, with Claude Code started inside your project's own folder: the lock works. On 28 December 2026 testing found gaps in it, such as `grep -r` showing the passwords in `.env`, so on 29 December 2026 the script was added. It then blocked every risky action tried, including the ones that got through before: 16 on Linux and 10 on Windows 11, each with Claude Code 2.1.114 and 2.1.358. To check it yourself, ask Claude to test the settings lock.
 
 **3.4.2** In a cloud thread of a Claude Project: the lock does not work. Claude Code [ignores a repository's permission rules there](https://code.claude.com/docs/en/claude-projects#what-threads-pick-up-from-your-repositories). In our test on 28 December 2026, Claude could read a made-up `.env` file and delete a folder. Only the written rules in CLAUDE.md protect you, and they rely on Claude following them.
 
@@ -69,6 +69,8 @@
 **4.3.1** Until then, your copy still holds the blueprint's own notes in the `blueprint/` folder. The setup removes them.
 
 **4.4** When it finishes, describe your app in `docs/APP-SPEC.md` with Claude's help, and start building.
+
+**4.5** To bring a project you already set up to the latest version, open it in Claude Code and type `/update-from-blueprint`. It explains each difference and changes nothing until you approve. If your project was set up before version 0.25 (its `CLAUDE.md` says which), its update command is an older one that can leave a changed file out, so ask Claude to list every file that differs.
 
 ## 5. Assumptions
 

@@ -1,6 +1,6 @@
 # Blueprint: decisions
 
-**0.1** Version 0.18, 29 December 2026. First moved out of PLAN.md version 0.3 (old sections 5.6 and 5.7).
+**0.1** Version 0.19, 29 December 2026. First moved out of PLAN.md version 0.3 (old sections 5.6 and 5.7).
 
 **0.2** This file records open questions about the blueprint and the decisions already made, each with its date. What we build is in [PLAN.md](PLAN.md). A decision that changes the plan also needs a new PLAN.md version. Older entries keep the words used at the time, such as "blueprint repository" or "update command"; PLAN 0.3 gives today's terms.
 
@@ -8,13 +8,13 @@
 
 **1.1** Closed 14 December 2026. Command name: see 2.16.
 
-**1.2** Exact file locations and formats, to be verified against the current Claude Code documentation. The setup command's location was checked on 14 December 2026 (see 2.8); settings and reviewer helper locations are still to check. (Was PLAN 5.7.2.)
+**1.2** Closed 29 December 2026: the settings, the lock script, both reviewer helpers and the skills are all found by Claude Code where the templates put them (tests of 28 and 29 December 2026, PROGRESS 1.8). The question was: exact file locations and formats, to be verified against the current Claude Code documentation. The setup command's location was checked on 14 December 2026 (see 2.8); settings and reviewer helper locations are still to check. (Was PLAN 5.7.2.)
 
-**1.3** Nothing in the plan has been tested on a real project yet. Closes after build steps 6.6 and 6.7 in PLAN.md. (Was PLAN 5.7.4.)
+**1.3** Tested in part. A first real app was set up on 28 December 2026 (PROGRESS 1.2), and every claim in the one-pager was tested on made-up projects (PROGRESS 1.8). Closes after build step 6.7 in PLAN.md. (Was PLAN 5.7.4.)
 
 **1.4** Closed 14 December 2026. Which copy is the master: see 2.7.
 
-**1.5** The final name of the "update from blueprint" command (PLAN 2.2). Raised 14 December 2026.
+**1.5** Closed 29 December 2026: the command is `/update-from-blueprint`, the name every file and existing project already uses (PLAN 2.2). Raised 14 December 2026.
 
 **1.6** Closed 14 December 2026. Branch protection: see 2.17.
 
@@ -70,6 +70,6 @@
 
 **2.25** 28 December 2026. Cloud threads of a Claude Project stay in use without a hard settings lock. Claude Code ignores a repository's permission rules there. Two other ways were considered and not chosen: writing the rules onto the cloud computer with a setup script (not promised by the documentation, and untested), and building apps in ordinary cloud sessions outside a Project (documented, untested). Instead: written rules in CLAUDE.md, no real keys in cloud threads, and GitHub branch protection (PLAN 4.1.4).
 
-**2.26** Proposed 29 December 2026, for the owner to confirm. The settings lock gains a script as well as its rules (PLAN 4.1.5). Longer lists of rules were considered and not chosen, because each rule matches one way of writing a command. The script blocks throwing away unsaved edits (`git restore`, `git checkout -- file`) and suggests `git stash`, which keeps a copy.
+**2.26** 29 December 2026, accepted when the owner merged pull request 7. The settings lock gains a script as well as its rules (PLAN 4.1.5). Longer lists of rules were considered and not chosen, because each rule matches one way of writing a command. The script blocks throwing away unsaved edits (`git restore`, `git checkout -- file`) and suggests `git stash`, which keeps a copy.
 
-**2.27** Proposed 29 December 2026, for the owner to confirm. Notes about decisions and problems are saved without a separate approval (PLAN 4.3.6). Asking first lost them when the owner left before answering. The requirements in APP-SPEC.md still need approval.
+**2.27** 29 December 2026, accepted when the owner merged pull request 7. Notes about decisions and problems are saved without a separate approval (PLAN 4.3.6). Asking first lost them when the owner left before answering. The requirements in APP-SPEC.md still need approval.
