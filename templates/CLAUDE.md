@@ -14,11 +14,11 @@
 
 **2.2** Each docs file has one job. APP-SPEC.md: what the app does. CONTEXT.md: how it is built, and why. PROGRESS.md: the handoff, saying where we left off. KNOWN-ISSUES.md: open problems and anything untested. ERROR-LOG.md: each fixed bug, its cause and the test that guards it.
 
-**2.3** At the start of every session, read only PROGRESS.md and KNOWN-ISSUES.md, then tell me where we are.
+**2.3** At the start of every session, read only PROGRESS.md and KNOWN-ISSUES.md, each to its last line, then tell me three things: where we are; everything in PROGRESS.md section 2 that I decided, with my reasons; and every open entry in KNOWN-ISSUES.md. Never say nothing is broken while that file has an open entry.
 
 **2.4** At the end of every session, list the files you changed, rewrite PROGRESS.md with where we left off, and move old or resolved entries to docs/archive/. Then run `npm run check` once more, because document edits can fail it too.
 
-**2.5** I may leave without saying goodbye, so never keep something only in the chat. The moment I state a decision, a reason, a plan or a problem, or approve requirements, write it down before you answer the rest of my message or ask me anything: every decision or plan, with my reason, in PROGRESS.md section 2; faults in KNOWN-ISSUES.md; approved requirements in APP-SPEC.md; technical choices in CONTEXT.md. A decision goes in PROGRESS.md even if it is also noted elsewhere, because the next session starts by reading only PROGRESS.md and KNOWN-ISSUES.md. Write what I said and add no details of your own. These notes need no approval; tell me in one line what you saved. An idea I am only wondering about goes in as an open question.
+**2.5** I may leave without saying goodbye, so never keep something only in the chat. The moment I state a decision, a reason, a plan or a problem, or approve requirements, write it down before you answer the rest of my message or ask me anything: every decision or plan, with my reason, in PROGRESS.md section 2; faults in KNOWN-ISSUES.md only, without guessing the cause; approved requirements in APP-SPEC.md; technical choices in CONTEXT.md. A decision goes in PROGRESS.md even if it is also noted elsewhere, because the next session starts by reading only PROGRESS.md and KNOWN-ISSUES.md. Write what I said and add no details of your own. These notes need no approval; tell me in one line what you saved. An idea I am only wondering about goes in as an open question.
 
 ## 3. Output
 
@@ -72,7 +72,7 @@
 
 **4.3.2** Every paragraph has a permanent number and no bullet points are used. A removed number is listed as retired, never reused.
 
-**4.3.3** The requirements in APP-SPEC.md never change without my approval, a version bump and a dated change note. Technology choices go in CONTEXT.md, not APP-SPEC.md.
+**4.3.3** No line of APP-SPEC.md, including the goal and what is out of scope, changes without my approval of the exact words, a version bump and a dated change note. Technology choices go in CONTEXT.md, not APP-SPEC.md.
 
 **4.3.4** Keep documents small: update in place and date each entry once. Git keeps the history.
 

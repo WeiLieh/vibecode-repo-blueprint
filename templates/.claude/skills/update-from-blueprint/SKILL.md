@@ -18,6 +18,6 @@ disable-model-invocation: true
 
 **0.6** Explain every number on the list, in order, and say how many there are. If a file needs no change here, say so and why; never leave one out. Show each difference in plain English: what changes, why, and what it means for this project. Never touch the owner's own content, such as requirements in APP-SPEC.md, entries in the logs, or the app's code.
 
-**0.7** Apply only the changes the owner approves, update the "Made from project blueprint" lines to the new version, raise each changed document's version, and list what changed.
+**0.7** Apply only the changes the owner approves, update the version in every file that `git grep -l "Made from project blueprint v"` lists, raise each changed document's version, and list what changed.
 
 **0.8** Finish with these three steps, every time. First, run `npm run check` after the last edit, and fix any failure with the owner. Second, show `git status` and ask: "Shall I save this update in Git?" The update is not finished until the owner has answered. After a yes, commit with the message "Update from blueprint vX.Y". Third, tell the owner where the temporary folder is. It is harmless and can stay; the settings lock stops Claude deleting whole folders.
